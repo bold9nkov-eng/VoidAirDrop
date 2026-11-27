@@ -1,0 +1,121 @@
+# VoidAirDrop 1.0.0 | Paper 1.21.11 | Java 21
+settings:
+  timezone: "server"
+  schedule-minute: 0
+  schedule-second: 0
+  spawn-world: "world"
+  spawn-x: 663.5
+  spawn-z: -834.5
+  search-radius: 5000
+  safe-teleport-radius: 100
+  protected-radius: 15
+  announcement-seconds: 120
+  structure-lifetime-after-loot: 30
+  trader-chance: 20
+  random-rarity-chances:
+    '4': 65
+    '3': 25
+    '2': 8
+    '1': 2
+  prevent-break-place: true
+  prevent-pvp: true
+  prevent-explosions: true
+  prevent-mob-grief: true
+  allow-admin-bypass: true
+  admin-permission: "voidairdrop.admin"
+messages:
+  prefix: "<gradient:#8B5CF6:#22D3EE><bold>VOID AIRDROP</bold></gradient> <dark_gray>»</dark_gray> "
+  warning: "<gradient:#A78BFA:#22D3EE><bold>НЕБЕСА РАСКАЛЫВАЮТСЯ!</bold></gradient> <gray>Через <white>{seconds}</white> сек. в мире появится {event} на координатах <white>{x} {y} {z}</white>.</gray>"
+  meteor-title: "<gradient:#A855F7:#38BDF8><bold>МЕТЕОРИТНЫЙ СБРОС</bold></gradient>"
+  trader-title: "<gradient:#FBBF24:#F97316><bold>СТРАНСТВУЮЩИЙ ТОРГОВЕЦ</bold></gradient>"
+  teleport-button: "<green><bold>[ ТЕЛЕПОРТИРОВАТЬСЯ К СОБЫТИЮ ]</bold></green>"
+  teleport-hover: "<yellow>Нажми, чтобы переместиться в безопасную точку рядом с событием</yellow>"
+  started: "<green>Событие запущено.</green>"
+  ended: "<gray>Событие завершено.</gray>"
+  protected: "<red>Эта территория защищена энергией аирдропа.</red>"
+  no-event: "<red>Сейчас активного события нет.</red>"
+  no-permission: "<red>Недостаточно прав.</red>"
+  reloaded: "<green>Конфигурация перезагружена.</green>"
+  trader-spawned: "<gold>Таинственный торговец прибыл. Он исчезнет через 2 минуты!</gold>"
+visuals:
+  bossbar: true
+  bossbar-title: "<gradient:#A855F7:#22D3EE>✦ {event} <gray>— <white>{timer}</white></gradient>"
+  screen-shake: true
+  sound: "ENTITY_GENERIC_EXPLODE"
+  meteor-particles: true
+  launch-particles: true
+structures:
+  styles: [amethyst, nether, end, ancient, prismarine, copper, deepslate, lush, basalt, ice, desert, ocean, sculk, quartz, crimson, warped, cherry, moss, obsidian, geode]
+loot:
+  4:
+    - "IRON_INGOT|32|15"
+    - "DIAMOND|8|15"
+    - "COMMAND:points give {player} 10|1|15"
+    - "ENCHANTED_BOOK|1|15"
+    - "GOLDEN_APPLE|5|10"
+    - "COAL_BLOCK|16|10"
+    - "ARROW|64|10"
+    - "TRIAL_KEY|1|5"
+    - "WIND_CHARGE|2|5"
+  3:
+    - "DIAMOND|16|15"
+    - "NETHERITE_SCRAP|1|15"
+    - "COMMAND:points give {player} 15|1|15"
+    - "ENCHANTED_BOOK|1|15"
+    - "ELYTRA|1|10"
+    - "EMERALD_BLOCK|32|10"
+    - "DIAMOND_SWORD|1|10"
+    - "COPPER_BLOCK|1|5"
+    - "OMINOUS_TRIAL_KEY|2|5"
+  2:
+    - "NETHERITE_SWORD|1|20"
+    - "COMMAND:points give {player} 25|1|20"
+    - "ENCHANTED_BOOK|1|20"
+    - "TOTEM_OF_UNDYING|1|10"
+    - "SHULKER_BOX|1|10"
+    - "MACE|1|5"
+    - "ENCHANTED_GOLDEN_APPLE|1|5"
+    - "ENDER_EYE|1|5"
+    - "DIAMOND_BLOCK|3|5"
+  1:
+    - "NETHERITE_CHESTPLATE|1|20"
+    - "ENCHANTED_BOOK|1|20"
+    - "COMMAND:points give {player} 35|1|15"
+    - "ELYTRA|1|10"
+    - "TRIDENT|1|5"
+    - "HEART_OF_THE_SEA|1|5"
+    - "VAULT|1|5"
+    - "NETHERITE_INGOT|2|5"
+    - "BEACON|1|5"
+  0:
+    - "ENCHANTED_BOOK|1|40"
+    - "COMMAND:points give {player} 50|1|25"
+    - "NETHERITE_BLOCK|1|10"
+    - "TRIAL_SPAWNER|1|5"
+    - "DRAGON_EGG|1|5"
+    - "NETHERITE_SWORD|1|5"
+    - "ELYTRA|1|5"
+custom-books:
+  enabled: true
+  command: "ve give {player} {enchant} 1"
+  admin-command: "ve adminbook {player} {enchant}"
+  enchantments:
+    '4': [haste, sneak, owl, wisdom]
+    '3': [magnet, autosmelt, experience, frost, venom, immunity, softsteps, radar, waterwalker]
+    '2': [woodcutter, heaviness, axemaster, veinminer, dragonbreath, diver, lavawalker, hover, phantomblade, aerodynamics, doublejump, armorbreaker, reflection, shove]
+    '1': [cleave, fish, drill, vampirism, sniper, shadow, hook, moon, berserk, secondwind, bloodsucker]
+    '0': [godslayer]
+trader:
+  lifetime-seconds: 120
+  invulnerable: true
+  custom-name: "<gradient:#FDE68A:#F97316><bold>✦ ХРАНИТЕЛЬ ПУСТОТЫ ✦</bold></gradient>"
+  trades:
+    - "ENCHANTED_BOOK|1|EMERALD|49|1|20"
+    - "ENCHANTED_BOOK|1|EMERALD|64|1|20"
+    - "ENCHANTED_BOOK|1|EMERALD|56|1|12"
+    - "ENCHANTED_BOOK|1|EMERALD|60|1|8"
+    - "END_CRYSTAL|1|EMERALD|45|1|16"
+    - "MACE|1|EMERALD|64|1|1"
+    - "HEART_OF_THE_SEA|1|EMERALD|32|1|4"
+    - "TOTEM_OF_UNDYING|1|EMERALD|48|1|4"
+    - "NETHERITE_SCRAP|2|EMERALD|24|1|8"
