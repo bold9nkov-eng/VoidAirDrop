@@ -19,6 +19,7 @@ jobs:
           mkdir -p src/main/java/ru/voidmain/airdrop
           base64 -d build/VoidAirDrop.java.gz.b64 | gzip -dc > src/main/java/ru/voidmain/airdrop/VoidAirDrop.java
           test -s src/main/java/ru/voidmain/airdrop/VoidAirDrop.java
+          sed -i '/^package /a import net.kyori.adventure.title.Title;' src/main/java/ru/voidmain/airdrop/VoidAirDrop.java
       - name: Set up Java 21
         uses: actions/setup-java@v4
         with:
