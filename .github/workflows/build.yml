@@ -1,0 +1,35 @@
+name: Build VoidAirDrop
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Restore Java source
+        run: |
+          mkdir -p src/main/java/ru/voidmain/airdrop
+          base64 -d build/VoidAirDrop.java.gz.b64 | gzip -dc > src/main/java/ru/voidmain/airdrop/VoidAirDrop.java
+          test -s src/main/java/ru/voidmain/airdrop/VoidAirDrop.java
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+      - name: Build plugin
+        run: mvn --batch-mode --no-transfer-progress clean package
+      - name: Upload JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: VoidAirDrop-1.0.0
+          path: target/VoidAirDrop-1.0.0.jar
+          if-no-files-found: error
