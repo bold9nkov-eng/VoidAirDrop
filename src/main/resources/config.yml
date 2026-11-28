@@ -1,4 +1,4 @@
-# VoidAirDrop 1.0.0 | Paper 1.21.11 | Java 21
+# VoidAirDrop 1.1.0 | Paper 1.21.11 | Java 21
 settings:
   timezone: "server"
   schedule-minute: 0
@@ -12,6 +12,7 @@ settings:
   announcement-seconds: 120
   structure-lifetime-after-loot: 30
   trader-chance: 20
+  red-moon-chance: 30
   random-rarity-chances:
     '4': 65
     '3': 25
@@ -28,6 +29,7 @@ messages:
   warning: "<gradient:#A78BFA:#22D3EE><bold>НЕБЕСА РАСКАЛЫВАЮТСЯ!</bold></gradient> <gray>Через <white>{seconds}</white> сек. в мире появится {event} на координатах <white>{x} {y} {z}</white>.</gray>"
   meteor-title: "<gradient:#A855F7:#38BDF8><bold>МЕТЕОРИТНЫЙ СБРОС</bold></gradient>"
   trader-title: "<gradient:#FBBF24:#F97316><bold>СТРАНСТВУЮЩИЙ ТОРГОВЕЦ</bold></gradient>"
+  redmoon-title: "<gradient:#EF4444:#7F1D1D><bold>КРАСНАЯ ЛУНА</bold></gradient>"
   teleport-button: "<green><bold>[ ТЕЛЕПОРТИРОВАТЬСЯ К СОБЫТИЮ ]</bold></green>"
   teleport-hover: "<yellow>Нажми, чтобы переместиться в безопасную точку рядом с событием</yellow>"
   started: "<green>Событие запущено.</green>"
@@ -119,3 +121,14 @@ trader:
     - "HEART_OF_THE_SEA|1|EMERALD|32|1|4"
     - "TOTEM_OF_UNDYING|1|EMERALD|48|1|4"
     - "NETHERITE_SCRAP|2|EMERALD|24|1|8"
+
+# Red Moon event settings
+red-moon:
+  duration-seconds: 300
+  miniboss-interval-seconds: 60
+  voidcoin-command: "points give {player} {amount}"
+  zombie-voidcoin-min: 2
+  zombie-voidcoin-max: 10
+  wither-voidcoin-min: 5
+  wither-voidcoin-max: 20
+  max-nearby-hostiles-per-player: 18
