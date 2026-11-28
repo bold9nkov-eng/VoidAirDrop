@@ -1,0 +1,22 @@
+name: Export VoidAirDrop source
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Restore source
+        run: |
+          mkdir -p restored
+          base64 -d build/VoidAirDrop.java.gz.b64 | gzip -dc > restored/VoidAirDrop.java
+          test -s restored/VoidAirDrop.java
+      - uses: actions/upload-artifact@v4
+        with:
+          name: VoidAirDrop-source-export
+          path: restored/VoidAirDrop.java
+          if-no-files-found: error
