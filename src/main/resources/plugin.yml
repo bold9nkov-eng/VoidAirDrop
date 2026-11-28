@@ -1,13 +1,13 @@
 name: VoidAirDrop
-version: 1.0.0
+version: 1.1.0
 main: ru.voidmain.airdrop.VoidAirDrop
 api-version: '1.21'
 author: NeZoX
-description: Hourly meteor air drops and immortal emerald trader for VoidMain.
+description: VoidMain meteor drops, Red Moon survival event, bosses and event bestiary.
 commands:
   airdrop:
     description: VoidAirDrop main command
-    usage: /airdrop <tp|info|reload|start|trader|stop>
+    usage: /airdrop <help|tp|info|bestiary|redmoon|reload|start|trader|stop>
     aliases: [adrop, va]
 permissions:
   voidairdrop.admin:
